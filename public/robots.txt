@@ -1,0 +1,9 @@
+# Dominio placeholder configurable: sustituye https://mmdvisuals.es por tu dominio definitivo si cambia.
+User-agent: *
+Allow: /
+Allow: /reservar
+Disallow: /admin
+Disallow: /login
+Disallow: /confirmacion
+
+Sitemap: https://mmdvisuals.es/sitemap.xml

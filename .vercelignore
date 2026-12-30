@@ -1,0 +1,12 @@
+_backup_ui_2026-12-18
+_version_hero_camara
+_version_hero_foto3
+stitch
+supabase
+PDR.md
+.env
+node_modules
+dist
+public/sobre-mi.jpg
+public/galeria/*.jpg
+public/galeria/*.jpeg

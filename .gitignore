@@ -1,0 +1,26 @@
+# Dependencies & build
+node_modules
+dist
+dist-ssr
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+
+# Platform & tooling caches
+.vercel
+supabase/.temp
+.DS_Store
+
+# Local backups & unused heavy originals (production serves public/galeria/web/*.webp)
+_backup_*
+_version_*
+version_*
+public/sobre-mi.jpg
+public/galeria/*.jpg
+public/galeria/*.jpeg
