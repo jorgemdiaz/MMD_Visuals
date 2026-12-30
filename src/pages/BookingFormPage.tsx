@@ -118,10 +118,11 @@ export function BookingFormPage() {
       !campo.trim() ||
       !localidad.trim() ||
       !equipo.trim() ||
-      !rival.trim()
+      !rival.trim() ||
+      !categoria.trim()
     ) {
       showToast(
-        'Por favor, completa todos los datos obligatorios del partido (incluyendo el equipo rival).',
+        'Por favor, completa todos los datos obligatorios del partido (incluyendo equipo rival y categoría).',
         'warning'
       );
       return;
@@ -174,7 +175,7 @@ export function BookingFormPage() {
       localidad: localidad.trim(),
       equipo: equipo.trim(),
       rival: rival.trim(),
-      categoria: categoria.trim() ? categoria.trim() : null,
+      categoria: categoria.trim(),
       dorsales: tipoSesion === 'equipo' ? null : dorsales.trim(),
       color_equipacion: tipoSesion === 'equipo' ? null : colorEquipacion.trim(),
       nombre_contacto: nombreContacto.trim(),
@@ -618,16 +619,17 @@ export function BookingFormPage() {
                 </label>
               </div>
 
-              {/* Categoría (opcional) */}
+              {/* Categoría */}
               <label className="flex flex-col gap-gutter-xs w-full">
                 <span className="font-label text-label-sm text-on-surface-subtle uppercase">
-                  Categoría <span className="text-on-surface-muted">(opcional)</span>
+                  Categoría *
                 </span>
                 <input
                   type="text"
                   value={categoria}
                   onChange={(e) => setCategoria(e.target.value)}
                   placeholder="Ej: Juvenil División de Honor, Senior, Cadete..."
+                  required
                   className="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-surface-subtle text-on-surface placeholder:text-on-surface-muted border border-outline rounded text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change"
                 />
               </label>

@@ -52,7 +52,7 @@ export interface SolicitudInsert {
   localidad: string;
   equipo: string;
   rival: string;
-  categoria: string | null;
+  categoria: string;
   dorsales: string | null;
   color_equipacion: string | null;
   nombre_contacto: string;
