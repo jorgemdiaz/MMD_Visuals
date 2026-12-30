@@ -112,8 +112,18 @@ export function BookingFormPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!fechaPartido || !horaPartido || !campo.trim() || !localidad.trim() || !equipo.trim()) {
-      showToast('Por favor, completa todos los datos obligatorios del partido.', 'warning');
+    if (
+      !fechaPartido ||
+      !horaPartido ||
+      !campo.trim() ||
+      !localidad.trim() ||
+      !equipo.trim() ||
+      !rival.trim()
+    ) {
+      showToast(
+        'Por favor, completa todos los datos obligatorios del partido (incluyendo el equipo rival).',
+        'warning'
+      );
       return;
     }
 
@@ -163,7 +173,7 @@ export function BookingFormPage() {
       campo: campo.trim(),
       localidad: localidad.trim(),
       equipo: equipo.trim(),
-      rival: rival.trim() ? rival.trim() : null,
+      rival: rival.trim(),
       categoria: categoria.trim() ? categoria.trim() : null,
       dorsales: tipoSesion === 'equipo' ? null : dorsales.trim(),
       color_equipacion: tipoSesion === 'equipo' ? null : colorEquipacion.trim(),
@@ -595,13 +605,14 @@ export function BookingFormPage() {
 
                 <label className="flex flex-col gap-gutter-xs w-full">
                   <span className="font-label text-label-sm text-on-surface-subtle uppercase">
-                    Rival <span className="text-on-surface-muted">(opcional)</span>
+                    Equipo rival *
                   </span>
                   <input
                     type="text"
                     value={rival}
                     onChange={(e) => setRival(e.target.value)}
                     placeholder="Ej: Atlético C"
+                    required
                     className="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-surface-subtle text-on-surface placeholder:text-on-surface-muted border border-outline rounded text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change"
                   />
                 </label>

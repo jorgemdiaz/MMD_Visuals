@@ -51,7 +51,7 @@ export interface SolicitudInsert {
   campo: string;
   localidad: string;
   equipo: string;
-  rival: string | null;
+  rival: string;
   categoria: string | null;
   dorsales: string | null;
   color_equipacion: string | null;
