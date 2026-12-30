@@ -6,7 +6,6 @@ import {
   Circle,
   Info,
   Loader2,
-  Lock,
   MessageSquare,
   Minus,
   Phone,
@@ -738,7 +737,7 @@ export function BookingFormPage() {
           )}
         </main>
 
-        {/* Pie discreto con acceso privado para fotógrafos */}
+        {/* Pie discreto con marca */}
         <footer className="pt-gutter-sm pb-gutter-md flex items-center justify-between text-on-surface-muted border-t border-outline">
           <a
             href="https://www.instagram.com/mmdvisuals_/"
@@ -748,13 +747,9 @@ export function BookingFormPage() {
           >
             @mmdvisuals_
           </a>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors"
-          >
-            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Panel equipo</span>
-          </Link>
+          <span className="font-label text-label-sm text-on-surface-muted">
+            MMD Visuals
+          </span>
         </footer>
       </div>
     </div>
